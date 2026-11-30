@@ -6,7 +6,7 @@ const english={"XAUUSD grafigi": "XAUUSD chart", "Katta ekran · TradingView": "
 const tr=x=>lang==='en'?(english[x]??x):x;
 function setLanguage(v){lang=v;try{localStorage.setItem('fs_lang',v);}catch{}render();if(current!==null)open(current);}
 const icons={chart:'<path d="M5 3v18M3 19h18M9 6v9m-2-7h4v5H7zm7-5v14m-2-9h4v6h-4z"/>',analysis:'<path d="m3 17 6-6 4 4 8-9M15 6h6v6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18z"/>',video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/>',book:'<path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2zm0 0v15"/>',note:'<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4m4-8h6m-6 4h6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3h.01"/>',home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',candle:'<path d="M6 3v18m-2-13h4v7H4zM12 3v18m-2-15h4v5h-4zM18 3v18m-2-10h4v6h-4z"/>'};
-const menu=[['chart','XAUUSD grafigi','Katta ekran · TradingView'],['analysis','Bozor tahlili','Muallifning o‘quv izohlari'],['globe','Bozor sessiyalari','Soat va vaqt diagrammasi'],['video','YouTube darslari','Video ta’lim'],['candle','Shamlar grafikasi','Namunaviy OHLC diagrammasi'],['book','FX Academy','Bozor atamalari'],['note','Mening qaydlarim','Shaxsiy o‘quv daftari'],['quiz','Bilim testi','5 ta savol'],['settings','Sozlamalar','Ilova ma’lumotlari']];
+const menu=[['chart','Bozor grafiklari','Katta ekran · TradingView'],['analysis','Bozor tahlili','Muallifning o‘quv izohlari'],['globe','Bozor sessiyalari','Soat va vaqt diagrammasi'],['video','YouTube darslari','Video ta’lim'],['candle','Shamlar grafikasi','Namunaviy OHLC diagrammasi'],['book','FX Academy','Bozor atamalari'],['note','Mening qaydlarim','Shaxsiy o‘quv daftari'],['quiz','Bilim testi','5 ta savol'],['settings','Sozlamalar','Ilova ma’lumotlari']];
 let current=null,timer=null,enteredFullscreen=false;
 function add(p,tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=tr(text);if(cls)e.className=cls;p.append(e);return e;}
 function icon(p,k){const e=add(p,'span',undefined,'icon');e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>`;return e;}
@@ -18,81 +18,64 @@ function syncViewport(){const h=Number(tg?.viewportHeight);document.documentElem
 function clock(){return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tashkent',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());}
 function render(){document.documentElement.lang=lang;$('tiles').replaceChildren();$('nav').replaceChildren();$('language').textContent=lang==='en'?'EN / UZ':'UZ / EN';document.querySelector('.brand p').textContent=tr('Bozor ta’limi va tahlili');document.querySelector('.welcome h2').textContent=tr('Asosiy panel');document.querySelector('.welcome p:last-child').textContent=tr('Bilim · Tahlil · Intizom');$('back').textContent=tr('← Orqaga');$('notice').textContent=tr('Ma’lumotlar ta’lim uchun. Ilova savdo bitimlarini ochmaydi.');menu.forEach(([k,title,desc],i)=>{const b=btn($('tiles'),'',()=>open(i),'tile'+(i===0?' feature':''));icon(b,k);add(b,'strong',title);add(b,'small',desc);if(i===0){const d=add(b,'span',undefined,'decor');d.innerHTML='<svg viewBox="0 0 180 90" aria-hidden="true"><g fill="none" stroke="#b5d1fb"><path d="M0 20H180M0 45H180M0 70H180M25 0V90M70 0V90M115 0V90M160 0V90"/></g><g stroke="#2772e5" fill="#73a6fa">'+[48,54,36,41,28,39,23,17,25].map((y,j)=>`<path d="M${10+j*19} ${y-8}v32"/><rect x="${5+j*19}" y="${y}" width="10" height="15" rx="2"/>`).join('')+'</g></svg>';}});[['home','Asosiy',null],['chart','Grafik',0],['globe','Sessiya',2],['book','Ta’lim',5],['settings','Sozlama',8]].forEach(([k,name,i])=>{const b=btn($('nav'),'',()=>i===null?home():open(i),'nav-button');b.dataset.page=String(i);icon(b,k);add(b,'span',name);});navState();}
 function navState(){document.querySelectorAll('.nav-button').forEach(b=>b.classList.toggle('active',b.dataset.page===String(current)));}
-function leaveChart(){if(current===0){chartCleanup?.();if(enteredFullscreen&&tg?.isFullscreen)tgCall('exitFullscreen');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});enteredFullscreen=false;}}
+function leaveChart(){if(current===0){if(enteredFullscreen&&tg?.isFullscreen)tgCall('exitFullscreen');if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});enteredFullscreen=false;}}
 function home(){leaveChart();stop();current=null;document.body.classList.remove('chart-page');$('content').replaceChildren();$('home').hidden=false;$('detail').hidden=true;tg?.BackButton?.hide();navState();window.scrollTo(0,0);}
 function open(i){leaveChart();stop();current=i;document.body.classList.toggle('chart-page',i===0);$('home').hidden=true;$('detail').hidden=false;$('section-title').textContent=tr(menu[i][1]);$('content').replaceChildren();sections[i]($('content'));tg?.BackButton?.show();navState();syncViewport();window.scrollTo(0,0);}
-let chartCleanup=null;
+// Chart viewer: public market information only; no order execution.
+Object.assign(english,{
+ 'Bozor grafiklari':'Market charts','Instrument tanlang':'Select instrument','↻ Qayta ulash':'↻ Reload chart',
+ 'Grafikni yuklash boshlandi…':'Loading chart…','Grafik oynasi ochildi. Narxlar manbaga bog‘liq.':'Chart frame opened. Quotes depend on the provider.',
+ 'Grafik yuklanmadi. Qayta ulash tugmasini bosing.':'Chart could not load. Press Reload chart.',
+ 'Grafikni yuklash uzoq davom etmoqda. Internetni tekshiring.':'Loading is taking longer than expected. Check your connection.',
+ 'TradingView panelida instrument qidiruvi, vaqt oralig‘i va chizish vositalari mavjud.':'Use the TradingView toolbar for symbol search, intervals and drawing tools.',
+ 'Ma’lumotlar ta’lim uchun; ayrim narxlar kechikishi mumkin.':'For education; some market data may be delayed.',
+ 'Boshqa instrumentni grafik ichidan qidiring.':'Search for other instruments inside the chart.',
+ 'Boshlang‘ich instrument':'Starting instrument','DXY — Dollar indeksi':'DXY — US Dollar Index',
+ 'Oltin':'Gold','Kumush':'Silver','Neft':'Oil','Indekslar':'Indices','Valyutalar':'Currencies','Aksiyalar':'Stocks','Kriptoaktivlar':'Crypto assets'
+});
+const chartGroups=[
+ ['Oltin',[['FXCM:XAUUSD','XAUUSD · FXCM'],['OANDA:XAUUSD','XAUUSD · OANDA']]],
+ ['Indekslar',[['TVC:DXY','DXY — Dollar indeksi'],['SP:SPX','SPX · S&P 500'],['NASDAQ:NDX','NDX · Nasdaq 100'],['DJ:DJI','DJI · Dow Jones'],['TVC:VIX','VIX']]],
+ ['Valyutalar',[['FX:EURUSD','EURUSD'],['FX:GBPUSD','GBPUSD'],['FX:USDJPY','USDJPY'],['FX:USDCAD','USDCAD'],['FX:AUDUSD','AUDUSD'],['FX:NZDUSD','NZDUSD'],['FX:USDCHF','USDCHF'],['FX:EURJPY','EURJPY'],['FX:GBPJPY','GBPJPY']]],
+ ['Kumush',[['OANDA:XAGUSD','XAGUSD']]],
+ ['Neft',[['TVC:USOIL','USOIL · WTI'],['TVC:UKOIL','UKOIL · Brent']]],
+ ['Aksiyalar',[['NASDAQ:AAPL','AAPL'],['NASDAQ:MSFT','MSFT'],['NASDAQ:NVDA','NVDA'],['NASDAQ:TSLA','TSLA']]],
+ ['Kriptoaktivlar',[['COINBASE:BTCUSD','BTCUSD'],['COINBASE:ETHUSD','ETHUSD']]]
+];
+let initialChartSymbol='FXCM:XAUUSD';
 function chart(p){
- const l=(uz,en)=>lang==='en'?en:uz;
- const bar=add(p,'div',undefined,'chart-toolbar');
- add(bar,'strong','XAUUSD');
- const controls=add(bar,'div',undefined,'chart-controls');
- const source=add(controls,'select',undefined,'chart-select');
- source.setAttribute('aria-label',l('Narx manbasi','Price source'));
- const feeds=[['FX:XAUUSD','FXCM'],['OANDA:XAUUSD','OANDA']];
- for(const [value,label] of feeds){const o=add(source,'option',label);o.value=value;}
- try{const saved=localStorage.getItem('fs_chart_feed_v8');if(feeds.some(([x])=>x===saved))source.value=saved;}catch{}
- const interval=add(controls,'select',undefined,'chart-select');
- interval.setAttribute('aria-label',l('Sham intervali','Candle interval'));
- const intervals=[['1','M1'],['5','M5'],['15','M15'],['30','M30'],['60','H1']];
- for(const [value,label] of intervals){const o=add(interval,'option',label);o.value=value;}
- interval.value='15';
- try{const saved=localStorage.getItem('fs_chart_interval_v9');if(intervals.some(([x])=>x===saved))interval.value=saved;}catch{}
+ const bar=add(p,'div',undefined,'chart-toolbar fs-chart-controls');
+ const select=add(bar,'select',undefined,'fs-symbol-select');select.setAttribute('aria-label',tr('Boshlang‘ich instrument'));
+ for(const [group,items] of chartGroups){const g=add(select,'optgroup');g.label=tr(group);for(const [symbol,label] of items){const option=add(g,'option',label);option.value=symbol;}}
+ select.value=initialChartSymbol;
  const shell=add(p,'div',undefined,'chart-shell');
- const mount=add(shell,'div',undefined,'chart-mount');
- const countdown=add(shell,'div',undefined,'candle-countdown');
- countdown.setAttribute('aria-label',l('Sham intervalining taxminiy qolgan vaqti','Estimated time remaining in candle interval'));
- const caption=add(countdown,'div',undefined,'countdown-label');
- add(caption,'span',l('Sham vaqti','Candle time'));
- add(caption,'small',l('Taxminiy','Estimated'));
- const digits=add(countdown,'strong','--:--','countdown-digits');
- const progress=add(countdown,'div',undefined,'countdown-track');
- const fill=add(progress,'span');
- function updateCountdown(){
-  const duration=Number(interval.value)*60000;
-  const elapsed=((Date.now()%duration)+duration)%duration;
-  const remaining=Math.ceil((duration-elapsed)/1000);
-  digits.textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
-  fill.style.width=`${elapsed/duration*100}%`;
- }
- updateCountdown();const countdownTimer=setInterval(updateCountdown,250);
- const state=add(p,'p','','chart-note muted');
- state.setAttribute('role','status');
- const note=add(p,'p',l('Narxlar TradingView oqimiga bog‘liq. Taymer vaqt chegarasini hisoblaydi, haqiqiy sham yopilishini yoki bozor ochiqligini tasdiqlamaydi.','Prices depend on TradingView’s feed. The timer estimates time boundaries, not confirmed candle closes or market status.'),'chart-note muted');
- let generation=0, deadline=null, observer=null, frame=null, onFrameLoad=null, lastLoad=0, hiddenAt=0, host=null;
- function clear(){if(deadline!==null){clearTimeout(deadline);deadline=null;}observer?.disconnect();observer=null;if(frame&&onFrameLoad)frame.removeEventListener('load',onFrameLoad);frame=null;onFrameLoad=null;}
- function message(text){state.textContent=text;}
- function reload(){
-  if(!p.isConnected||current!==0)return;
-  clear();const token=++generation;lastLoad=Date.now();
-  mount.replaceChildren();
-  countdown.hidden=true;
-  if(navigator.onLine===false){message(l('Internet yo‘q. Aloqa tiklanganda qayta ulanadi.','Offline. Reconnects when internet returns.'));return;}
-  message(l('Grafik yuklanmoqda…','Loading chart…'));
-  host=add(mount,'div',undefined,'tradingview-widget-container chart-host');
-  const inner=add(host,'div',undefined,'tradingview-widget-container__widget');
+ const status=add(p,'p',undefined,'chart-note muted');status.setAttribute('role','status');
+ add(p,'p','TradingView panelida instrument qidiruvi, vaqt oralig‘i va chizish vositalari mavjud.','chart-note muted');
+ add(p,'p','Ma’lumotlar ta’lim uchun; ayrim narxlar kechikishi mumkin.','chart-note muted');
+ let request=0;
+ function mount(symbol){
+  initialChartSymbol=symbol;const attempt=++request;shell.replaceChildren();
+  status.textContent=tr('Grafikni yuklash boshlandi…');
+  const host=add(shell,'div',undefined,'tradingview-widget-container chart-host');
+  const target=add(host,'div',undefined,'tradingview-widget-container__widget');
   const credit=add(host,'div',undefined,'tradingview-widget-copyright');
-  const a=add(credit,'a','XAUUSD — TradingView');a.href='https://www.tradingview.com/symbols/XAUUSD/';a.target='_blank';a.rel='noopener noreferrer';
-  function loaded(){if(token!==generation||!host.isConnected)return;clear();countdown.hidden=false;message(l('Vidjet yuklandi · narx holatini grafikdan tekshiring.','Widget loaded · check quote status on the chart.'));}
-  function observeFrame(){const found=inner.querySelector('iframe');if(!found||found===frame)return;frame=found;onFrameLoad=loaded;frame.addEventListener('load',onFrameLoad,{once:true});}
-  observer=new MutationObserver(observeFrame);observer.observe(inner,{childList:true,subtree:true});
-  deadline=setTimeout(()=>{if(token===generation){clear();message(l('Grafik holatini tasdiqlab bo‘lmadi. Qayta ulashni bosing.','Could not confirm chart loading. Press Reconnect.'));}},18000);
-  const widget=document.createElement('script');widget.type='text/javascript';widget.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';widget.async=true;
-  widget.textContent=JSON.stringify({autosize:true,symbol:source.value,interval:interval.value,timezone:'Asia/Tashkent',theme:'light',style:'1',locale:'en',allow_symbol_change:false,hide_top_toolbar:true,hide_side_toolbar:true,hide_volume:true,hide_legend:false,calendar:false,details:false,hotlist:false,save_image:false,watchlist:[],withdateranges:false,backgroundColor:'#ffffff',gridColor:'rgba(40,85,140,0.08)',compareSymbols:[],studies:[]});
-  widget.onerror=()=>{if(token===generation){clear();message(l('Grafik yuklanmadi. Qayta ulashni bosing.','Chart failed to load. Press Reconnect.'));}};
-  host.append(widget);observeFrame();
+  const link=add(credit,'a','TradingView');link.href='https://www.tradingview.com/';link.target='_blank';link.rel='noopener noreferrer';
+  const valid=()=>attempt===request&&host.isConnected;
+  let observer,timeout;
+  function cleanup(){observer?.disconnect();clearTimeout(timeout);}
+  function watchFrame(){const frame=target.querySelector('iframe')||host.querySelector('iframe');if(!frame)return;observer?.disconnect();frame.addEventListener('load',()=>{if(valid()){cleanup();status.textContent=tr('Grafik oynasi ochildi. Narxlar manbaga bog‘liq.');}},{once:true});}
+  observer=new MutationObserver(watchFrame);observer.observe(host,{childList:true,subtree:true});
+  timeout=setTimeout(()=>{cleanup();if(valid())status.textContent=tr('Grafikni yuklash uzoq davom etmoqda. Internetni tekshiring.');},18000);
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;
+  s.textContent=JSON.stringify({autosize:true,symbol,interval:'D',timezone:'Asia/Tashkent',theme:'light',style:'1',locale:'en',allow_symbol_change:true,hide_top_toolbar:false,hide_side_toolbar:false,hide_volume:false,hide_legend:false,calendar:false,details:false,hotlist:false,save_image:false,watchlist:[],withdateranges:true,backgroundColor:'#ffffff',gridColor:'rgba(40,85,140,0.08)',compareSymbols:[],studies:[],support_host:'https://www.tradingview.com'});
+  s.onerror=()=>{cleanup();if(valid())status.textContent=tr('Grafik yuklanmadi. Qayta ulash tugmasini bosing.');};
+  host.append(s);
  }
- btn(controls,l('↻ Qayta ulash','↻ Reconnect'),reload);
- btn(controls,l('⛶ Keng ekran','⛶ Full screen'),async()=>{if(tg?.initData&&tg.isVersionAtLeast?.('8.0')){if(!tg.isFullscreen){enteredFullscreen=true;tgCall('requestFullscreen');}tgCall('unlockOrientation');tgCall('expand');}else if(p.requestFullscreen){try{await p.requestFullscreen();}catch{}}note.textContent=l('Telefonni yon tomonga buring.','Rotate your phone for landscape view.');});
- source.addEventListener('change',()=>{try{localStorage.setItem('fs_chart_feed_v8',source.value);}catch{}reload();});
- interval.addEventListener('change',()=>{try{localStorage.setItem('fs_chart_interval_v9',interval.value);}catch{}updateCountdown();reload();});
- const online=()=>reload();const offline=()=>{countdown.hidden=true;message(l('Internet uzildi.','Internet disconnected.'));};
- const visibility=()=>{if(document.hidden){hiddenAt=Date.now();}else if(hiddenAt){const away=Date.now()-hiddenAt;hiddenAt=0;if(away>=60000&&Date.now()-lastLoad>=60000)reload();}};
- window.addEventListener('online',online);window.addEventListener('offline',offline);document.addEventListener('visibilitychange',visibility);
- chartCleanup=()=>{++generation;clear();clearInterval(countdownTimer);window.removeEventListener('online',online);window.removeEventListener('offline',offline);document.removeEventListener('visibilitychange',visibility);chartCleanup=null;};
- reload();tgCall('expand');
+ select.addEventListener('change',()=>mount(select.value));
+ btn(bar,'↻ Qayta ulash',()=>mount(select.value));
+ btn(bar,'⛶ Keng ekran',async()=>{if(tg?.initData&&tg.isVersionAtLeast?.('8.0')){if(!tg.isFullscreen){enteredFullscreen=true;tgCall('requestFullscreen');}tgCall('unlockOrientation');tgCall('expand');}else if(shell.requestFullscreen){try{await shell.requestFullscreen();}catch{}}});
+ mount(select.value);tgCall('expand');
 }
-
 function analysis(p){const entries=Array.isArray(config.analyses)?config.analyses:[];if(!entries.length)card(p,'Bozor tahlili','Muallifning o‘quv izohlari bu yerda chiqadi.');else entries.forEach(x=>{if(x&&typeof x.title==='string'&&typeof x.text==='string'){const c=card(p,x.title,x.text);if(x.date)add(c,'small',String(x.date));}});}
 const sessionZones=[['London','Europe/London',0],['Nyu-York','America/New_York',-300],['Sidney','Australia/Sydney',600],['Tokio','Asia/Tokyo',540]];
 const zoneFormatters=new Map();
@@ -108,5 +91,5 @@ function academy(p){terms.forEach(([a,b])=>card(p,a,b));}
 function notes(p){const c=card(p,'Mening o‘quv qaydlarim','Qaydlar faqat shu qurilma brauzerida saqlanadi.');const a=add(c,'textarea');a.placeholder=tr('Bugun o‘rganganlarim…');a.maxLength=20000;try{a.value=localStorage.getItem('fs_study_notes')||'';}catch{}const status=add(c,'p','','status-msg');btn(c,'Saqlash',()=>{try{localStorage.setItem('fs_study_notes',a.value);status.textContent=tr('Saqlandi.');}catch{status.textContent=tr('Saqlash imkoni bo‘lmadi.');}},'action primary');}
 const questions=[['XAUUSD nimani ifodalaydi?',['Oltinning dollardagi narxini','Haroratni','Internet tezligini'],0],['OHLC dagi H nimani bildiradi?',['Yopilish','Eng yuqori qiymat','Vaqt'],1],['Grafikning gorizontal o‘qi odatda nimani bildiradi?',['Vaqt','Valyuta nomi','Rang'],0],['Inflatsiya nima?',['Umumiy narxlar o‘sishi','Telefon modeli','Grafik rangi'],0],['Shamning tanasi nimalarni bog‘laydi?',['Kun va oy','Ochilish va yopilish','Faqat eng yuqori qiymat'],1]];
 function quiz(p){let i=0,score=0;function draw(){p.replaceChildren();if(i===questions.length){card(p,'Natija',`${score} / ${questions.length} ${lang==='en'?'correct answers':'to‘g‘ri javob'}`);btn(p,'Qayta boshlash',()=>{i=0;score=0;draw();},'action primary');return;}const [q,opts,answer]=questions[i];const c=card(p,`${i+1} / ${questions.length}`,q),buttons=[];opts.forEach((v,j)=>{buttons.push(btn(c,v,()=>{buttons.forEach(b=>b.disabled=true);if(j===answer)score++;add(c,'p',j===answer?'✓ To‘g‘ri!':`${lang==='en'?'Correct answer:':'To‘g‘ri javob:'} ${tr(opts[answer])}`,'feedback');btn(c,'Keyingi',()=>{i++;draw();},'action primary');},'action answer'));});}draw();}
-function settings(p){card(p,'Dizayn','Oq fon, ko‘k belgilar va to‘q ko‘k matnlar.');const languageCard=card(p,'Til');btn(languageCard,'O‘zbekcha',()=>setLanguage('uz'),lang==='uz'?'action primary':'action');btn(languageCard,'English',()=>setLanguage('en'),lang==='en'?'action primary':'action');card(p,'Versiya','FX SAFAROV PRO · 10.0');card(p,'Grafik','Kuzatuv va o‘quv maqsadida. Savdo bitimlari va broker ulanishi mavjud emas.');}
+function settings(p){card(p,'Dizayn','Oq fon, ko‘k belgilar va to‘q ko‘k matnlar.');const languageCard=card(p,'Til');btn(languageCard,'O‘zbekcha',()=>setLanguage('uz'),lang==='uz'?'action primary':'action');btn(languageCard,'English',()=>setLanguage('en'),lang==='en'?'action primary':'action');card(p,'Versiya','FX SAFAROV PRO · 11.0');card(p,'Grafik','Kuzatuv va o‘quv maqsadida. Savdo bitimlari va broker ulanishi mavjud emas.');}
 const sections=[chart,analysis,sessions,lessons,candles,academy,notes,quiz,settings];$('back').addEventListener('click',home);$('language').addEventListener('click',()=>setLanguage(lang==='uz'?'en':'uz'));render();function homeTime(){$('home-clock').textContent=clock().slice(0,5);}homeTime();setInterval(homeTime,1000);window.addEventListener('resize',syncViewport);for(const e of ['viewportChanged','fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'])try{tg?.onEvent(e,syncViewport);}catch{}try{tg?.ready();tg?.expand();tg?.setHeaderColor('#ffffff');tg?.setBackgroundColor('#ffffff');tg?.BackButton?.onClick(home);}catch{}syncViewport();
