@@ -11,8 +11,16 @@ function vip(p){
  const head=node(root,'div',null,'vip162-heading');node(head,'span','exness','vip162-wordmark');node(head,'small',tx('Mustaqil o‘quv bo‘limi · Rasmiy hamkorlik tasdiqlanmagan','Independent learning section · No official affiliation verified','Независимый учебный раздел · Партнёрство не подтверждено'));
  const h=node(root,'h2','FX SAFAROV VIP');h.insertAdjacentHTML('beforeend',crown);
  node(root,'p',tx('XAUUSD SCALP ROBOT · MetaTrader 4 · M1','XAUUSD SCALP ROBOT · MetaTrader 4 · M1','XAUUSD SCALP ROBOT · MetaTrader 4 · M1'),'vip162-kicker');
- const panel=node(root,'section',null,'vip162-block');node(panel,'h3',tx('O‘quv animatsiyasi','Learning animation','Учебная анимация'));node(panel,'p',tx('Sun’iy namoyish. Haqiqiy robot, bitim yoki daromad ko‘rsatilmaydi.','Illustration only. No actual robot, trades or returns.','Иллюстрация. Не реальные сделки, робот или доход.'));
+ const bonus=node(root,'section',null,'vip162-block vip163-bonus');
+ node(bonus,'small',tx('HAMKORLIK HAQIDA AXBOROT','AFFILIATION INFORMATION','ИНФОРМАЦИЯ О ПАРТНЁРСТВЕ'),'vip163-eyebrow');
+ node(bonus,'h3',tx('$12 bonus — shartlar haqida','$12 bonus — conditions','Бонус $12 — условия'));
+ node(bonus,'p',tx('Hamkorlik dasturi doirasida $12 bonus taklifi aytilgan. Taklifning haqiqiyligi, shartlari va to‘lov muddati mustaqil tasdiqlanmagan.','A $12 affiliation bonus has been described. Its availability, conditions and payment timing have not been independently verified.','Упоминается партнёрский бонус $12. Доступность, условия и сроки выплаты независимо не подтверждены.'));
+ node(bonus,'small',tx('Bu sahifa bonus olish yoki depozit kiritish uchun xizmat qilmaydi.','This page does not provide bonus claims or deposits.','На этой странице нельзя получить бонус или внести депозит.'),'vip163-note');
+ const panel=node(root,'section',null,'vip162-block vip163-robot');node(panel,'small',tx('O‘QUV SIMULYATSIYASI','EDUCATIONAL SIMULATION','УЧЕБНАЯ СИМУЛЯЦИЯ'),'vip163-eyebrow');node(panel,'h3','XAUUSD SCALP ROBOT');node(panel,'p','MetaTrader 4 · M1');node(panel,'p',tx('Sun’iy namoyish. Haqiqiy robot, bitim yoki daromad ko‘rsatilmaydi.','Illustration only. No actual robot, trades or returns.','Иллюстрация. Не реальные сделки, робот или доход.'));
  const stage=node(panel,'div',null,'vip162-stage');node(stage,'div',tx('SIMULYATSIYA','SIMULATION','СИМУЛЯЦИЯ'),'vip162-label');
+ const diagram=node(stage,'div',null,'vip163-diagram');
+ diagram.setAttribute('aria-hidden','true');
+ [31,45,29,57,48,36,64,41,55,35,60,44,51,29,49,38,54,32,47,36].forEach((n,i)=>{const bar=node(diagram,'span',null,'vip163-bar');bar.style.setProperty('--h',n+'%');bar.style.setProperty('--i',i);});
  const flow=node(stage,'div',null,'vip162-flow');
  const steps=[[tx('1. Ma’lumot','1. Data','1. Данные'),tx('Sun’iy grafik','Synthetic chart','Условный график')],[tx('2. Dastur','2. Program','2. Программа'),tx('Qoidalar tushunchasi','Rules concept','Понятие правил')],[tx('3. Natija','3. Output','3. Результат'),tx('Virtual misol','Virtual example','Учебный пример')]];
  steps.forEach(([a,b],i)=>{const d=node(flow,'div',null,'vip162-step');d.style.setProperty('--step',i);node(d,'strong',a);node(d,'small',b);});

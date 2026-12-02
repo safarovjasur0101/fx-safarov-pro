@@ -15,3 +15,5 @@ JavaScript sintaksisi tekshirildi. Brauzer sinovi muhit siyosati bilan bloklandi
 V16.1: Jahon bozorlari (Bozor ko‘rinishi) bo‘limi bosh menyu, qidiruv va sozlamalardan butunlay olib tashlandi. Qolgan bo‘limlarning indekslari va mahalliy sozlamalari saqlandi.
 
 V16.2: Bozor grafiklari tagida FX SAFAROV VIP ixcham qora-oltin tugmasi va alohida o‘quv sahifasi. Exness nomi axborot sifatida berilgan (rasmiy logotip emas). MT4/M1 va Take Profit tushunchalari, sun’iy animatsiya, xavflar haqida ma’lumot. Bonus olish, depozit, hamkor almashtirish, real savdo, robot fayli va operator orqali jalb qilish funksiyalari yo‘q.
+
+V16.3: VIP axborot sahifasida bonus shartlari va MT4 o‘quv simulyatsiyasi alohida kartalarda. Bonus olish, hamkor almashtirish va real savdo yo‘q.
