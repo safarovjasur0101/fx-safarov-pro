@@ -52,7 +52,6 @@ function notebook(p){
 const notebookIndex=register14('note','Chizma daftari','Study notebook','Учебный блокнот','Saved historical image annotations',notebook);
 sections[17]=workspace;sections[9]=calendar;
 const previousChart=sections[0];sections[0]=p=>{previousChart(p);const bar=p.querySelector('.chart-toolbar');if(bar)action(bar,t('Chizma daftari','Study notebook','Учебный блокнот'),()=>open(notebookIndex));};
-const oldRender=render;render=function(){oldRender();const tiles=$('tiles');for(const tile of tiles.children){const title=tile.querySelector('strong')?.textContent;if(title===tr(menu[10][1]))tile.hidden=true;}};
-const oldOpen=open;open=function(i){document.body.classList.toggle('v16-wide',i===17||i===9);oldOpen(i);};const oldHome=home;home=function(){document.body.classList.remove('v16-wide');oldHome();};$('back').addEventListener('click',()=>document.body.classList.remove('v16-wide'));try{tg?.BackButton?.onClick(()=>document.body.classList.remove('v16-wide'));}catch{}
+const oldOpen=open;open=function(i){if(!menu[i]||typeof sections[i]!=='function')return;document.body.classList.toggle('v16-wide',i===17||i===9);oldOpen(i);};const oldHome=home;home=function(){document.body.classList.remove('v16-wide');oldHome();};$('back').addEventListener('click',()=>document.body.classList.remove('v16-wide'));try{tg?.BackButton?.onClick(()=>document.body.classList.remove('v16-wide'));}catch{}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.v16-fixed,.v16-pane-focus').forEach(n=>n.classList.remove('v16-fixed','v16-pane-focus'));});render();
 })();

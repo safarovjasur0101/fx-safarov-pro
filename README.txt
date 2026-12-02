@@ -1,4 +1,4 @@
-FX SAFAROV PRO — V16 (o‘quv grafiklari)
+FX SAFAROV PRO — V16.2 (o‘quv grafiklari)
 
 1. Arxivni Extract All orqali oching.
 2. GitHub loyihasida Add file > Upload files ni bosing.
@@ -11,3 +11,7 @@ Chizma daftari: tarixiy grafik skrinshotini yuklash, chiziq/zona chizish, izoh, 
 Iqtisodiy kalendar: Investing.com rasmiy vidjet oynasi; katta ekran va qayta yuklash. Vidjet ichida filtr/vaqt zonasi mavjud bo‘lsa, o‘sha yerdan tanlanadi. Toshkent soati alohida; vidjetning vaqt zonasi avtomatik majburlanmagan. Tashqi xizmat ishlamasa, manba sahifasi mavjud. Vidjetdan foydalanish manba shartlariga bog‘liq.
 
 JavaScript sintaksisi tekshirildi. Brauzer sinovi muhit siyosati bilan bloklandi; Telegram ichida va tashqi vidjetlar jonli tekshirilmagan. Ilova faqat ta’lim uchun, savdo bitimi ochmaydi.
+
+V16.1: Jahon bozorlari (Bozor ko‘rinishi) bo‘limi bosh menyu, qidiruv va sozlamalardan butunlay olib tashlandi. Qolgan bo‘limlarning indekslari va mahalliy sozlamalari saqlandi.
+
+V16.2: Bozor grafiklari tagida FX SAFAROV VIP ixcham qora-oltin tugmasi va alohida o‘quv sahifasi. Exness nomi axborot sifatida berilgan (rasmiy logotip emas). MT4/M1 va Take Profit tushunchalari, sun’iy animatsiya, xavflar haqida ma’lumot. Bonus olish, depozit, hamkor almashtirish, real savdo, robot fayli va operator orqali jalb qilish funksiyalari yo‘q.
