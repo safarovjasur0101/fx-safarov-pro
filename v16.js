@@ -4,7 +4,27 @@
 const t=(uz,en,ru)=>L(uz,en,ru);
 const make=(p,tag,text,cls)=>add(p,tag,text,cls);
 const action=(p,text,fn)=>btn(p,text,fn,'action');
-
+const defaults=['FXCM:XAUUSD','TVC:DXY','FX:EURUSD','FX:GBPUSD'];
+const validSymbol=x=>symbols14.some(s=>s[0]===x);
+const validTF=x=>intervals14.some(s=>s[0]===x);
+function workspace(p){
+ const work=make(p,'div',undefined,'v16-work');const top=make(work,'div',undefined,'v16-top');
+ const prefs=readLocal('fs_v16_layout',{})||{};let count=Number(prefs.count)===4?4:2;let ratio=Math.max(25,Math.min(75,Number(prefs.ratio)||50));let states=defaults.map((symbol,i)=>({symbol:validSymbol(prefs.panes?.[i]?.symbol)?prefs.panes[i].symbol:symbol,tf:validTF(prefs.panes?.[i]?.tf)?prefs.panes[i].tf:'15'}));
+ const save=()=>writeLocal('fs_v16_layout',{count,ratio,panes:states});
+ const mode=select14(top,[['2',t('2 grafik','2 charts','2 графика')],['4',t('4 grafik','4 charts','4 графика')]],String(count));
+ const range=make(top,'input');range.type='range';range.min=25;range.max=75;range.value=ratio;range.setAttribute('aria-label',t('Ustun kengligi','Column width','Ширина столбца'));
+ const grid=make(work,'div',undefined,'v16-grid');
+ function width(){grid.style.setProperty('--left',ratio+'fr');grid.style.setProperty('--right',(100-ratio)+'fr');}
+ range.oninput=()=>{ratio=Number(range.value);width();save();};
+ action(top,'50/50',()=>{ratio=50;range.value=50;width();save();});
+ action(top,t('⛶ Keng ekran','⛶ Full screen','⛶ Полный экран'),()=>{work.classList.toggle('v16-fixed');tgCall('expand');});
+ action(top,t('Chizma daftari','Study notebook','Учебный блокнот'),()=>open(notebookIndex));
+ function draw(){grid.replaceChildren();grid.dataset.count=count;width();for(let i=0;i<count;i++){
+ const pane=make(grid,'div',undefined,'v16-pane');const bar=make(pane,'div',undefined,'v16-pane-top');const sym=select14(bar,symbols14,states[i].symbol);const tf=select14(bar,intervals14,states[i].tf);const target=make(pane,'div',undefined,'v16-widget');
+ const mount=()=>{target.replaceChildren();states[i]={symbol:sym.value,tf:tf.value};save();widget13(target,'advanced-chart',{autosize:true,symbol:sym.value,interval:tf.value,timezone:'Asia/Tashkent',theme:isDark()?'dark':'light',allow_symbol_change:false,hide_top_toolbar:false,hide_side_toolbar:false,style:'1'},'https://www.tradingview.com/chart/','Chart');};
+ sym.onchange=tf.onchange=mount;action(bar,'⛶',()=>{pane.classList.toggle('v16-pane-focus');});mount();}}
+ mode.onchange=()=>{count=Number(mode.value);save();draw();};draw();
+}
 function calendar(p){
  const work=make(p,'div',undefined,'v16-calendar');const top=make(work,'div',undefined,'v16-top');make(top,'strong','Investing.com · Economic Calendar');
  action(top,t('⛶ Keng ekran','⛶ Full screen','⛶ Полный экран'),()=>{work.classList.toggle('v16-fixed');tgCall('expand');});
@@ -30,8 +50,8 @@ function notebook(p){
  action(controls,t('Bekor qilish','Undo','Отмена'),()=>{data.marks.pop();paint();persist();});action(controls,t('Chizmalarni tozalash','Clear marks','Удалить отметки'),()=>{if(confirm(t('Chizmalar o‘chirilsinmi?','Clear marks?','Удалить отметки?'))){data.marks=[];paint();persist();}});action(controls,'PNG',()=>canvas.toBlob(b=>{if(b)download14('FX-study-'+sym.value.replace(':','-')+'-'+tf.value+'.png',b);}));notes.oninput=persist;sym.onchange=tf.onchange=load;load();
 }
 const notebookIndex=register14('note','Chizma daftari','Study notebook','Учебный блокнот','Saved historical image annotations',notebook);
-sections[9]=calendar;
-
-const oldOpen=open;open=function(i){if(!menu[i]||typeof sections[i]!=='function')return;document.body.classList.toggle('v16-wide',i===9);oldOpen(i);};const oldHome=home;home=function(){document.body.classList.remove('v16-wide');oldHome();};$('back').addEventListener('click',()=>document.body.classList.remove('v16-wide'));try{tg?.BackButton?.onClick(()=>document.body.classList.remove('v16-wide'));}catch{}
+sections[17]=workspace;sections[9]=calendar;
+const previousChart=sections[0];sections[0]=p=>{previousChart(p);const bar=p.querySelector('.chart-toolbar');if(bar)action(bar,t('Chizma daftari','Study notebook','Учебный блокнот'),()=>open(notebookIndex));};
+const oldOpen=open;open=function(i){if(!menu[i]||typeof sections[i]!=='function')return;document.body.classList.toggle('v16-wide',i===17||i===9);oldOpen(i);};const oldHome=home;home=function(){document.body.classList.remove('v16-wide');oldHome();};$('back').addEventListener('click',()=>document.body.classList.remove('v16-wide'));try{tg?.BackButton?.onClick(()=>document.body.classList.remove('v16-wide'));}catch{}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.v16-fixed,.v16-pane-focus').forEach(n=>n.classList.remove('v16-fixed','v16-pane-focus'));});render();
 })();

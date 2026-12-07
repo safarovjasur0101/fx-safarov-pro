@@ -1,0 +1,6 @@
+V17.1 — V16.3 asosidagi grafikni tiklash.
+ZIP ichidagi fayllarni GitHub repozitoriy asosiy papkasiga yuklang, mavjud fayllarni almashtiring. Commit changes.
+TradingView eski vidjeti, Multi Chart va VIP ta'lim paneli saqlangan.
+Session Indicator — grafik ostidagi vaqt jadvali, grafik ustidagi Pine indikatori emas.
+FX4 Algo — asl kod yoki havola yo'q, shu sabab ishlaydigan indikator sifatida qo'shilmagan.
+AI tahlil — tarixiy CSV uchun mahalliy statistik izoh; AI API ulanmagan.
