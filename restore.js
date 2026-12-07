@@ -1,16 +1,130 @@
+
+
 (() => {
- const aiTitle='AI tahlil';
- register14('brain',aiTitle,'AI analysis','ИИ-анализ','Tarixiy shamlar · AI izohi',p=>{
-   const c=card(p,aiTitle,'Tarixiy shamlar tuzilishini o‘rganish. CSV: open,high,low,close. Haqiqiy savdo signallari berilmaydi.');
-   const input=add(c,'textarea');input.placeholder='open,high,low,close\n100,105,98,103\n103,106,101,102';
-   const out=add(c,'p','');out.setAttribute('role','status');
-   btn(c,'Shamlarni tushuntirish',()=>{
-     const rows=input.value.trim().split(/\r?\n/).filter(x=>x.trim()&&!/^open\s*,/i.test(x)).map(x=>x.split(',').map(Number));
-     if(!rows.length||rows.length>5000||rows.some(r=>r.length!==4||r.some(n=>!Number.isFinite(n))||r[1]<Math.max(r[0],r[3])||r[2]>Math.min(r[0],r[3]))){out.textContent='CSV formatini tekshiring.';return;}
-     const up=rows.filter(r=>r[3]>r[0]).length,down=rows.filter(r=>r[3]<r[0]).length;
-     out.textContent=`${rows.length} sham: ${up} ko‘tarilgan, ${down} pasaygan, ${rows.length-up-down} o‘zgarmagan. Eng yuqori: ${Math.max(...rows.map(r=>r[1]))}. Eng past: ${Math.min(...rows.map(r=>r[2]))}. Bu avtomatik statistik izoh, AI modeli emas.`;
-   });
-   add(c,'p','AI API hozir ulanmagan.','muted');
- });
- const prev=render;render=function(){prev();const host=$('tiles');const tile=[...host.children].find(e=>e.querySelector('strong')?.textContent===tr(aiTitle)||e.querySelector('strong')?.textContent===aiTitle);const first=host.querySelector('.feature');if(tile&&first){first.after(tile);tile.style.gridColumn='1 / -1';}};render();
+    const aiTitle = 'AI tahlil';
+
+    register14(
+        'brain',
+        aiTitle,
+        'AI analysis',
+        'ИИ-анализ',
+        'Tarixiy shamlar · AI izohi',
+        p => {
+            const c = card(
+                p,
+                aiTitle,
+                'Tarixiy grafiklarni AI yordamida o‘rganish.'
+            );
+
+            const symbol = add(c, 'select');
+
+            ['XAU/USD', 'EUR/USD', 'GBP/USD'].forEach(s => {
+                const option = add(symbol, 'option', s);
+                option.value = s;
+            });
+
+            const interval = add(c, 'select');
+
+            ['1min', '5min', '15min', '1h'].forEach(s => {
+                const option = add(interval, 'option', s);
+                option.value = s;
+            });
+
+            const out = add(c, 'p', '');
+            out.setAttribute('role', 'status');
+            out.style.whiteSpace = 'pre-wrap';
+
+            let busy = false;
+
+            btn(c, 'AI tahlil qilish', async () => {
+                if (busy) return;
+
+                const initData =
+                    window.Telegram?.WebApp?.initData;
+
+                if (!initData) {
+                    out.textContent =
+                        'Mini Appni Telegram orqali oching.';
+                    return;
+                }
+
+                busy = true;
+                out.textContent = 'AI tahlil qilmoqda...';
+
+                try {
+                    const url = new URL(
+                        '/analysis',
+                        window.FS_CONFIG.aiApiUrl
+                    );
+
+                    url.searchParams.set(
+                        'symbol', symbol.value
+                    );
+
+                    url.searchParams.set(
+                        'interval', interval.value
+                    );
+
+                    const response = await fetch(url, {
+                        headers: {
+                            'X-Telegram-Init': initData
+                        }
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok || data.error) {
+                        throw new Error(
+                            data.error || 'API xatosi'
+                        );
+                    }
+
+                    const result =
+                        data.analysis ??
+                        data.response ??
+                        data.text ??
+                        data;
+
+                    out.textContent =
+                        typeof result === 'string'
+                        ? result
+                        : JSON.stringify(result, null, 2);
+
+                } catch (error) {
+                    out.textContent =
+                        'Xatolik: ' + error.message;
+                } finally {
+                    busy = false;
+                }
+            });
+
+            add(c, 'p',
+                'Faqat o‘quv va tarixiy tahlil uchun.',
+                'muted'
+            );
+        }
+    );
+
+    const prev = render;
+
+    render = function () {
+        prev();
+
+        const host = $('tiles');
+        if (!host) return;
+
+        const tile = [...host.children].find(e =>
+            e.querySelector('strong')?.textContent === tr(aiTitle) ||
+            e.querySelector('strong')?.textContent === aiTitle
+        );
+
+        const first = host.querySelector('.feature');
+
+        if (tile && first) {
+            first.after(tile);
+            tile.style.gridColumn = '1 / -1';
+        }
+    };
+
+    render();
 })();
