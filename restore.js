@@ -1,13 +1,4 @@
 (() => {
- const base=sections[0];
- sections[0]=p=>{
-   base(p);
-   const panel=card(p,'Indikatorlar','TradingView indikatorlari grafikning o‘z menyusida mavjud.');
-   const fx=add(panel,'p','FX4 Algo — asl Pine Script yoki indikator havolasi hali mavjud emas.');
-   const detail=add(panel,'div'); detail.hidden=true;
-   btn(panel,'Session Indicator',()=>{detail.hidden=!detail.hidden;});
-   sessions(detail);
- };
  const aiTitle='AI tahlil';
  register14('brain',aiTitle,'AI analysis','ИИ-анализ','Tarixiy shamlar · AI izohi',p=>{
    const c=card(p,aiTitle,'Tarixiy shamlar tuzilishini o‘rganish. CSV: open,high,low,close. Haqiqiy savdo signallari berilmaydi.');
